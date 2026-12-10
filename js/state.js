@@ -5,12 +5,28 @@
 
 export const DAYS = Object.freeze(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
 
-export const ATTRIBUTES = Object.freeze(['Focus', 'Craft', 'Vitality', 'Stewardship']);
+export const ATTRIBUTES = Object.freeze([
+  'Focus',
+  'Vitality',
+  'Craft',
+  'Finance',
+  'Social',
+  'Mind',
+]);
+
+export const LEGACY_ATTRIBUTE_MAP = Object.freeze({
+  Stewardship: 'Finance',
+});
 
 export function createLifeSheet(input = {}) {
   const attributes = {};
   for (const attr of ATTRIBUTES) {
     attributes[attr] = Number(input.attributes?.[attr] ?? 0);
+  }
+  for (const [legacyAttr, targetAttr] of Object.entries(LEGACY_ATTRIBUTE_MAP)) {
+    if (input.attributes?.[legacyAttr] !== undefined && input.attributes?.[targetAttr] === undefined) {
+      attributes[targetAttr] = Number(input.attributes[legacyAttr]);
+    }
   }
 
   return {

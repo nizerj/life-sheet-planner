@@ -49,35 +49,108 @@ function readBody(req) {
   });
 }
 
+function parseSchedulerParams(url, baseOptions = {}) {
+  const merged = { ...baseOptions };
+  const restParam = url.searchParams.get('restBufferMin');
+  if (restParam !== null) {
+    const parsed = Number(restParam);
+    if (!Number.isFinite(parsed) || parsed < 0) {
+      throw new Error(`Invalid restBufferMin: ${restParam}`);
+    }
+    merged.restBufferMin = Math.floor(parsed);
+  }
+  const stepParam = url.searchParams.get('stepMin');
+  if (stepParam !== null) {
+    const parsed = Number(stepParam);
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      throw new Error(`Invalid stepMin: ${stepParam}`);
+    }
+    merged.stepMin = Math.floor(parsed);
+  }
+  return merged;
+}
+
 export function createAppServer() {
   let sheet = loadStarterSheet();
+  let schedulerOptions = {};
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
 
     if (req.method === 'GET' && url.pathname === '/api/sheet') {
-      return sendJson(res, 200, {
-        sheet,
-        analytics: buildAnalytics(sheet),
-      });
+      try {
+        const effectiveScheduler = parseSchedulerParams(url, schedulerOptions);
+        return sendJson(res, 200, {
+          sheet,
+          analytics: buildAnalytics(sheet, { scheduler: effectiveScheduler }),
+        });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/analytics') {
+      try {
+        const effectiveScheduler = parseSchedulerParams(url, schedulerOptions);
+        return sendJson(res, 200, buildAnalytics(sheet, { scheduler: effectiveScheduler }));
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/scheduler/config') {
+      try {
+        const body = await readBody(req);
+        if (body.restBufferMin !== undefined) {
+          const val = Number(body.restBufferMin);
+          if (!Number.isFinite(val) || val < 0) {
+            throw new Error(`Invalid restBufferMin: ${body.restBufferMin}`);
+          }
+          schedulerOptions.restBufferMin = Math.floor(val);
+        }
+        if (body.energyProfile && typeof body.energyProfile === 'object') {
+          schedulerOptions.energyProfile = {
+            morning: Number(body.energyProfile.morning ?? 1),
+            afternoon: Number(body.energyProfile.afternoon ?? 0.75),
+            evening: Number(body.energyProfile.evening ?? 0.5),
+          };
+        }
+        return sendJson(res, 200, {
+          sheet,
+          schedulerOptions,
+          analytics: buildAnalytics(sheet, { scheduler: schedulerOptions }),
+        });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     if (req.method === 'POST' && url.pathname === '/api/habit/toggle') {
       try {
         const body = await readBody(req);
         toggleHabitDay(sheet, body.habitId, body.day);
-        return sendJson(res, 200, { sheet, analytics: buildAnalytics(sheet) });
+        return sendJson(res, 200, {
+          sheet,
+          analytics: buildAnalytics(sheet, { scheduler: schedulerOptions }),
+        });
       } catch (err) {
         return sendJson(res, 400, { error: err.message });
       }
     }
 
     if (req.method === 'POST' && url.pathname === '/api/quest/toggle') {
-      const body = await readBody(req);
-      const quest = sheet.quests.find((q) => q.id === body.questId);
-      if (!quest) return sendJson(res, 404, { error: 'Quest not found' });
-      quest.completed = !quest.completed;
-      return sendJson(res, 200, { sheet, analytics: buildAnalytics(sheet) });
+      try {
+        const body = await readBody(req);
+        const quest = sheet.quests.find((q) => q.id === body.questId);
+        if (!quest) return sendJson(res, 404, { error: 'Quest not found' });
+        quest.completed = !quest.completed;
+        return sendJson(res, 200, {
+          sheet,
+          analytics: buildAnalytics(sheet, { scheduler: schedulerOptions }),
+        });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     if (req.method === 'POST' && url.pathname === '/api/ledger/entry') {
@@ -85,7 +158,10 @@ export function createAppServer() {
         const entry = await readBody(req);
         validateEntry(entry);
         sheet.ledger.push(entry);
-        return sendJson(res, 200, { sheet, analytics: buildAnalytics(sheet) });
+        return sendJson(res, 200, {
+          sheet,
+          analytics: buildAnalytics(sheet, { scheduler: schedulerOptions }),
+        });
       } catch (err) {
         return sendJson(res, 400, { error: err.message });
       }
@@ -93,7 +169,11 @@ export function createAppServer() {
 
     if (req.method === 'POST' && url.pathname === '/api/reset') {
       sheet = loadStarterSheet();
-      return sendJson(res, 200, { sheet, analytics: buildAnalytics(sheet) });
+      schedulerOptions = {};
+      return sendJson(res, 200, {
+        sheet,
+        analytics: buildAnalytics(sheet, { scheduler: schedulerOptions }),
+      });
     }
 
     const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
