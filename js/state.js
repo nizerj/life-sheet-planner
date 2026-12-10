@@ -29,7 +29,7 @@ export function createLifeSheet(input = {}) {
     }
   }
 
-  return {
+  const sheet = {
     version: 1,
     weekId: input.weekId ?? '2026-W50',
     profile: {
@@ -43,6 +43,23 @@ export function createLifeSheet(input = {}) {
     tasks: Array.isArray(input.tasks) ? structuredClone(input.tasks) : [],
     ledger: Array.isArray(input.ledger) ? structuredClone(input.ledger) : [],
   };
+
+  if (input.budgetTargets && typeof input.budgetTargets === 'object' && !Array.isArray(input.budgetTargets)) {
+    const cleanTargets = {};
+    for (const [category, limit] of Object.entries(input.budgetTargets)) {
+      const val = Number(limit);
+      if (Number.isFinite(val) && val >= 0) {
+        cleanTargets[category] = val;
+      }
+    }
+    sheet.budgetTargets = cleanTargets;
+  }
+
+  if (Array.isArray(input.habitHistory)) {
+    sheet.habitHistory = structuredClone(input.habitHistory);
+  }
+
+  return sheet;
 }
 
 export function validateLifeSheet(sheet) {

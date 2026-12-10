@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "weekId": "2026-W50",
+  "profile": {
+    "name": "Jordan Rivera",
+    "title": "Product Systems Lead — Balanced Week"
+  },
+  "attributes": {
+    "Focus": 250,
+    "Vitality": 260,
+    "Craft": 240,
+    "Finance": 220,
+    "Social": 210,
+    "Mind": 230
+  },
+  "budgetTargets": {
+    "Food": 110,
+    "Learning": 50,
+    "Wellness": 60,
+    "Social": 70
+  },
+  "habits": [
+    {
+      "id": "hab-bal-focus",
+      "title": "Morning Priority Block (75m)",
+      "attribute": "Focus",
+      "targetPerWeek": 5,
+      "xpPerCheck": 30,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": true,
+        "Fri": true,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-bal-run",
+      "title": "Zone-2 Run or Swim (40m)",
+      "attribute": "Vitality",
+      "targetPerWeek": 5,
+      "xpPerCheck": 25,
+      "completions": {
+        "Mon": true,
+        "Tue": false,
+        "Wed": true,
+        "Thu": true,
+        "Fri": false,
+        "Sat": true,
+        "Sun": true
+      }
+    },
+    {
+      "id": "hab-bal-social",
+      "title": "Check-in Call with Friend or Mentor",
+      "attribute": "Social",
+      "targetPerWeek": 3,
+      "xpPerCheck": 25,
+      "completions": {
+        "Mon": false,
+        "Tue": true,
+        "Wed": false,
+        "Thu": false,
+        "Fri": true,
+        "Sat": true,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-bal-mind",
+      "title": "Evening Reading & Meditation (30m)",
+      "attribute": "Mind",
+      "targetPerWeek": 6,
+      "xpPerCheck": 20,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": true,
+        "Fri": false,
+        "Sat": true,
+        "Sun": true
+      }
+    },
+    {
+      "id": "hab-bal-finance",
+      "title": "Weekly Expense & Savings Check",
+      "attribute": "Finance",
+      "targetPerWeek": 3,
+      "xpPerCheck": 20,
+      "completions": {
+        "Mon": true,
+        "Tue": false,
+        "Wed": false,
+        "Thu": true,
+        "Fri": false,
+        "Sat": false,
+        "Sun": false
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "q-bal-roadmap",
+      "title": "Finalize Q1 Product Spec",
+      "attribute": "Craft",
+      "xpReward": 130,
+      "completed": true
+    },
+    {
+      "id": "q-bal-dinner",
+      "title": "Host Saturday Community Dinner",
+      "attribute": "Social",
+      "xpReward": 100,
+      "completed": true
+    },
+    {
+      "id": "q-bal-rebalance",
+      "title": "Rebalance Index Allocation",
+      "attribute": "Finance",
+      "xpReward": 95,
+      "completed": false
+    }
+  ],
+  "commitments": [
+    { "id": "c-bal-mon", "title": "Weekly Alignment", "category": "Craft", "day": "Mon", "startMin": 570, "endMin": 630 },
+    { "id": "c-bal-tue", "title": "Customer Discovery Call", "category": "Social", "day": "Tue", "startMin": 660, "endMin": 720 },
+    { "id": "c-bal-wed", "title": "Design Workshop", "category": "Craft", "day": "Wed", "startMin": 600, "endMin": 720 },
+    { "id": "c-bal-thu", "title": "Cross-Team Sync", "category": "Focus", "day": "Thu", "startMin": 600, "endMin": 660 },
+    { "id": "c-bal-sat", "title": "Community Dinner Prep", "category": "Social", "day": "Sat", "startMin": 960, "endMin": 1080 }
+  ],
+  "tasks": [
+    { "id": "t-bal-spec", "title": "Draft Telemetry Metrics", "category": "Focus", "durationMin": 90, "priority": 5, "allowedDays": ["Mon", "Tue", "Wed"], "energyWindow": "morning" },
+    { "id": "t-bal-proto", "title": "Prototype Onboarding Flow", "category": "Craft", "durationMin": 120, "priority": 4, "allowedDays": ["Tue", "Thu", "Fri"], "energyWindow": "morning" },
+    { "id": "t-bal-swim", "title": "Lap Swim Session", "category": "Vitality", "durationMin": 60, "priority": 4, "allowedDays": ["Mon", "Wed", "Fri"], "energyWindow": "afternoon" },
+    { "id": "t-bal-budget", "title": "Monthly Ledger Close", "category": "Finance", "durationMin": 60, "priority": 3, "allowedDays": ["Thu", "Fri", "Sun"], "energyWindow": "afternoon" },
+    { "id": "t-bal-journal", "title": "Sunday Reflection & Reading", "category": "Mind", "durationMin": 60, "priority": 3, "allowedDays": ["Sat", "Sun"], "energyWindow": "evening" }
+  ],
+  "ledger": [
+    {
+      "id": "tx-bal-001",
+      "date": "2026-12-07",
+      "memo": "Synthetic weekly income",
+      "postings": [
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": 150000 },
+        { "account": "Income:Salary", "unit": "USD_CENTS", "amount": -150000 }
+      ]
+    },
+    {
+      "id": "tx-bal-002",
+      "date": "2026-12-08",
+      "memo": "Fresh produce & pantry groceries",
+      "postings": [
+        { "account": "Expenses:Food", "unit": "USD_CENTS", "amount": 9200 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -9200 }
+      ]
+    },
+    {
+      "id": "tx-bal-003",
+      "date": "2026-12-09",
+      "memo": "Swim pass & yoga class",
+      "postings": [
+        { "account": "Expenses:Wellness", "unit": "USD_CENTS", "amount": 4500 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -4500 }
+      ]
+    },
+    {
+      "id": "tx-bal-004",
+      "date": "2026-12-10",
+      "memo": "Saturday dinner ingredients",
+      "postings": [
+        { "account": "Expenses:Social", "unit": "USD_CENTS", "amount": 5800 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -5800 }
+      ]
+    },
+    {
+      "id": "tx-bal-005",
+      "date": "2026-12-10",
+      "memo": "Automated index savings transfer",
+      "postings": [
+        { "account": "Savings:IndexFund", "unit": "USD_CENTS", "amount": 55000 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -55000 }
+      ]
+    },
+    {
+      "id": "tx-bal-006",
+      "date": "2026-12-07",
+      "memo": "Logged focus work hours",
+      "postings": [
+        { "account": "Time:Focus", "unit": "MINUTES", "amount": 540 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -540 }
+      ]
+    },
+    {
+      "id": "tx-bal-007",
+      "date": "2026-12-08",
+      "memo": "Logged craft & workshop hours",
+      "postings": [
+        { "account": "Time:Craft", "unit": "MINUTES", "amount": 480 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -480 }
+      ]
+    },
+    {
+      "id": "tx-bal-008",
+      "date": "2026-12-09",
+      "memo": "Logged vitality exercise hours",
+      "postings": [
+        { "account": "Time:Vitality", "unit": "MINUTES", "amount": 300 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -300 }
+      ]
+    },
+    {
+      "id": "tx-bal-009",
+      "date": "2026-12-10",
+      "memo": "Logged social & mind hours",
+      "postings": [
+        { "account": "Time:Social", "unit": "MINUTES", "amount": 240 },
+        { "account": "Time:Mind", "unit": "MINUTES", "amount": 240 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -480 }
+      ]
+    }
+  ]
+}

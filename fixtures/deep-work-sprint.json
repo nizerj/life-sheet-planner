@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "weekId": "2026-W50",
+  "profile": {
+    "name": "Maya Lin",
+    "title": "Principal Systems Engineer — Deep Work Sprint"
+  },
+  "attributes": {
+    "Focus": 420,
+    "Vitality": 160,
+    "Craft": 390,
+    "Finance": 150,
+    "Social": 90,
+    "Mind": 210
+  },
+  "budgetTargets": {
+    "Food": 85,
+    "Learning": 45,
+    "Tools": 60,
+    "Transit": 30
+  },
+  "habits": [
+    {
+      "id": "hab-dws-blocks",
+      "title": "Two 90m Uninterrupted Focus Sprints",
+      "attribute": "Focus",
+      "targetPerWeek": 6,
+      "xpPerCheck": 40,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": true,
+        "Fri": true,
+        "Sat": true,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-dws-code-review",
+      "title": "Zero-Debt PR & Benchmark Audit",
+      "attribute": "Craft",
+      "targetPerWeek": 5,
+      "xpPerCheck": 30,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": true,
+        "Fri": false,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-dws-walk",
+      "title": "Midday Recovery Walk (25m)",
+      "attribute": "Vitality",
+      "targetPerWeek": 5,
+      "xpPerCheck": 20,
+      "completions": {
+        "Mon": true,
+        "Tue": false,
+        "Wed": true,
+        "Thu": false,
+        "Fri": false,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-dws-shutdown",
+      "title": "Evening Shutdown & Log Review",
+      "attribute": "Mind",
+      "targetPerWeek": 5,
+      "xpPerCheck": 25,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": false,
+        "Thu": true,
+        "Fri": true,
+        "Sat": false,
+        "Sun": false
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "q-dws-kernel",
+      "title": "Ship Lock-Free Queue Benchmark",
+      "attribute": "Focus",
+      "xpReward": 180,
+      "completed": true
+    },
+    {
+      "id": "q-dws-profiler",
+      "title": "Cut Tail Latency by 25% in Simulator",
+      "attribute": "Craft",
+      "xpReward": 160,
+      "completed": true
+    },
+    {
+      "id": "q-dws-postmortem",
+      "title": "Publish Sprint Architecture Note",
+      "attribute": "Mind",
+      "xpReward": 110,
+      "completed": false
+    }
+  ],
+  "commitments": [
+    { "id": "c-dws-mon", "title": "Sprint Kickoff", "category": "Focus", "day": "Mon", "startMin": 540, "endMin": 600 },
+    { "id": "c-dws-tue", "title": "Kernel Architecture Sync", "category": "Craft", "day": "Tue", "startMin": 600, "endMin": 720 },
+    { "id": "c-dws-wed", "title": "Benchmark Review", "category": "Focus", "day": "Wed", "startMin": 540, "endMin": 660 },
+    { "id": "c-dws-thu", "title": "Performance Clinic", "category": "Craft", "day": "Thu", "startMin": 780, "endMin": 900 },
+    { "id": "c-dws-fri", "title": "Sprint Demo & Triage", "category": "Craft", "day": "Fri", "startMin": 840, "endMin": 960 },
+    { "id": "c-dws-sun-full", "title": "Sunday Full-Day Offsite", "category": "Social", "day": "Sun", "startMin": 420, "endMin": 1260 }
+  ],
+  "tasks": [
+    { "id": "t-dws-alloc", "title": "Implement Arena Allocator", "category": "Focus", "durationMin": 180, "priority": 5, "allowedDays": ["Mon", "Tue"], "energyWindow": "morning" },
+    { "id": "t-dws-fuzz", "title": "Write Property Fuzz Harness", "category": "Craft", "durationMin": 150, "priority": 5, "allowedDays": ["Tue", "Wed", "Thu"], "energyWindow": "morning" },
+    { "id": "t-dws-docs", "title": "Benchmark Methodology Writeup", "category": "Mind", "durationMin": 120, "priority": 4, "allowedDays": ["Wed", "Thu", "Fri"], "energyWindow": "afternoon" },
+    { "id": "t-dws-gym", "title": "Kettlebell Conditioning", "category": "Vitality", "durationMin": 60, "priority": 3, "allowedDays": ["Mon", "Thu", "Sat"], "energyWindow": "evening" },
+    { "id": "t-dws-overflow", "title": "Sunday Backlog Refactor (Overflow)", "category": "Craft", "durationMin": 120, "priority": 2, "allowedDays": ["Sun"], "energyWindow": "afternoon" }
+  ],
+  "ledger": [
+    {
+      "id": "tx-dws-001",
+      "date": "2026-12-07",
+      "memo": "Synthetic sprint salary",
+      "postings": [
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": 165000 },
+        { "account": "Income:Salary", "unit": "USD_CENTS", "amount": -165000 }
+      ]
+    },
+    {
+      "id": "tx-dws-002",
+      "date": "2026-12-08",
+      "memo": "Meal delivery & coffee during sprint",
+      "postings": [
+        { "account": "Expenses:Food", "unit": "USD_CENTS", "amount": 11850 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -11850 }
+      ]
+    },
+    {
+      "id": "tx-dws-003",
+      "date": "2026-12-09",
+      "memo": "Profiling hardware & USB logic analyzer",
+      "postings": [
+        { "account": "Expenses:Tools", "unit": "USD_CENTS", "amount": 8900 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -8900 }
+      ]
+    },
+    {
+      "id": "tx-dws-004",
+      "date": "2026-12-09",
+      "memo": "Systems engineering monograph",
+      "postings": [
+        { "account": "Expenses:Learning", "unit": "USD_CENTS", "amount": 3800 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -3800 }
+      ]
+    },
+    {
+      "id": "tx-dws-005",
+      "date": "2026-12-10",
+      "memo": "Transfer to reserve savings",
+      "postings": [
+        { "account": "Savings:Reserve", "unit": "USD_CENTS", "amount": 60000 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -60000 }
+      ]
+    },
+    {
+      "id": "tx-dws-006",
+      "date": "2026-12-07",
+      "memo": "Logged deep focus sprint hours",
+      "postings": [
+        { "account": "Time:Focus", "unit": "MINUTES", "amount": 1260 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -1260 }
+      ]
+    },
+    {
+      "id": "tx-dws-007",
+      "date": "2026-12-08",
+      "memo": "Logged craft & code review hours",
+      "postings": [
+        { "account": "Time:Craft", "unit": "MINUTES", "amount": 720 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -720 }
+      ]
+    },
+    {
+      "id": "tx-dws-008",
+      "date": "2026-12-09",
+      "memo": "Logged vitality recovery hours",
+      "postings": [
+        { "account": "Time:Vitality", "unit": "MINUTES", "amount": 180 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -180 }
+      ]
+    },
+    {
+      "id": "tx-dws-009",
+      "date": "2026-12-10",
+      "memo": "Logged mind & architecture notes hours",
+      "postings": [
+        { "account": "Time:Mind", "unit": "MINUTES", "amount": 240 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -240 }
+      ]
+    }
+  ]
+}

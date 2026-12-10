@@ -3,60 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Life Sheet — Modular Character Sheet, Schedule &amp; Ledger</title>
+  <title>Life Sheet — RPG Character Sheet, Schedule &amp; Ledger</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Life Sheet</h1>
-      <span id="profileSubtitle" class="subtitle">Loading...</span>
-    </div>
-    <div class="topbar-actions">
-      <span id="overallLevelBadge" class="badge">Level 1</span>
-      <button id="resetBtn" class="secondary">Reset Synthetic Week</button>
-    </div>
-  </header>
-
-  <main class="dashboard">
-    <section class="card">
-      <h2>Attributes &amp; Life Balance</h2>
-      <div id="attributesGrid" class="attr-grid"></div>
-    </section>
-
-    <section class="card">
-      <h2>Habits &amp; Quests</h2>
-      <div id="habitsTableWrap"></div>
-      <h3>Quests</h3>
-      <div id="questsList" class="quest-list"></div>
-    </section>
-
-    <section class="card wide">
-      <div class="card-head">
-        <h2>Weekly Block Schedule (Greedy First-Fit v0)</h2>
-        <span id="scheduleStats" class="muted"></span>
-      </div>
-      <div id="weekGrid" class="week-grid"></div>
-      <div id="unplacedBanner" class="muted"></div>
-    </section>
-
-    <section class="card wide">
-      <div class="card-head">
-        <h2>Double-Entry Time &amp; Budget Ledger</h2>
-        <span id="trialBalanceBadge" class="badge">Checking...</span>
-      </div>
-      <div class="ledger-layout">
-        <div>
-          <h3>Account Balances</h3>
-          <div id="accountBalances"></div>
+  <div class="hud-shell">
+    <header class="hud-header" aria-label="Character Profile HUD">
+      <div class="char-identity">
+        <div class="level-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="crest-svg">
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" class="crest-outer" />
+            <polygon points="32,10 50,21 50,43 32,54 14,43 14,21" class="crest-inner" />
+          </svg>
+          <span id="crestLevel" class="crest-level">1</span>
         </div>
-        <div>
-          <h3>Transactions</h3>
-          <div id="ledgerEntries"></div>
+        <div class="char-meta">
+          <div class="char-title-row">
+            <h1 id="profileName">Alex Mercer</h1>
+            <span id="weekBadge" class="hud-chip">Week 2026-W50</span>
+          </div>
+          <div id="profileTitle" class="char-subtitle">Loading character sheet...</div>
         </div>
       </div>
+
+      <div class="xp-center">
+        <div class="xp-header-row">
+          <span id="overallLevelLabel" class="xp-level-tag">Level 1</span>
+          <span id="overallXpFraction" class="xp-fraction">0 / 100 XP</span>
+          <span id="overallTotalXp" class="xp-total">0 Total XP</span>
+        </div>
+        <div class="xp-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallXpProgressBar">
+          <div id="overallXpFill" class="xp-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="hud-kpi-row">
+          <div class="kpi-pill">
+            <span class="kpi-label">Habits</span>
+            <strong id="kpiConsistency">0%</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Schedule</span>
+            <strong id="kpiScheduleScore">0/100</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Net Budget</span>
+            <strong id="kpiNetBalance">$0.00</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Achievements</span>
+            <strong id="kpiAchievements">0/0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <label class="preset-picker">
+          <span>Preset</span>
+          <select id="presetSelect" aria-label="Profile Preset">
+            <option value="synthetic-week">Starter Week</option>
+            <option value="deep-work-sprint">Deep Work Sprint</option>
+            <option value="balanced-week">Balanced Week</option>
+          </select>
+        </label>
+        <div class="hud-btn-row">
+          <button id="exportSheetBtn" type="button" class="btn btn-secondary">Export JSON</button>
+          <button id="importSheetBtn" type="button" class="btn btn-secondary">Import JSON</button>
+          <input id="importSheetInput" type="file" accept=".json,application/json" hidden />
+          <button id="resetBtn" type="button" class="btn btn-secondary">Reset</button>
+          <span id="syncStatus" class="sync-pill">Synced</span>
+        </div>
+        <div id="transferFeedback" class="form-feedback" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <nav class="view-tabs" role="tablist" aria-label="Workspace Views">
+      <button type="button" class="view-tab active" role="tab" aria-selected="true" data-view="overview">Dashboard</button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="analytics">Analytics &amp; Weekly Review</button>
+    </nav>
+
+    <div id="view-overview" class="view-pane active">
+    <section class="hud-strip" aria-label="Quests and Achievements">
+      <div class="strip-panel">
+        <div class="strip-head">
+          <h2>Active Quests &amp; Milestones</h2>
+          <span id="questsSummaryBadge" class="hud-chip">0/0 Complete</span>
+        </div>
+        <div id="questsStrip" class="quests-strip"></div>
+      </div>
+      <div class="strip-panel">
+        <div class="strip-head">
+          <h2>Achievements</h2>
+          <span id="achievementsSummaryBadge" class="hud-chip">0/0 Unlocked</span>
+        </div>
+        <div id="achievementsStrip" class="achievements-strip"></div>
+      </div>
     </section>
-  </main>
+
+    <main class="dashboard-grid">
+      <section class="panel panel-radar" aria-label="6-Axis Attribute Radar">
+        <div class="panel-head">
+          <div>
+            <h2>6-Axis Attribute Radar</h2>
+            <span class="panel-sub">Click or hover an axis to inspect progression</span>
+          </div>
+          <span class="hud-chip">6 Attributes</span>
+        </div>
+        <div class="radar-layout">
+          <div id="radarChartWrap" class="radar-chart-wrap"></div>
+          <div class="radar-side">
+            <div id="attributeInspector" class="attr-inspector"></div>
+            <div id="attributesGrid" class="attr-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-habits" aria-label="7-Day Habit Check-in Matrix">
+        <div class="panel-head">
+          <div>
+            <h2>7-Day Habit Check-in Matrix</h2>
+            <span class="panel-sub">Toggle any day to persist and update XP, streaks &amp; radar</span>
+          </div>
+          <span id="habitConsistencyBadge" class="hud-chip accent">0% Consistency</span>
+        </div>
+
+        <div id="habitsTableWrap" class="table-scroll"></div>
+
+        <form id="quickAddHabitForm" class="quick-form" autocomplete="off">
+          <div class="quick-form-title">Quick-Add Habit</div>
+          <div class="quick-form-row">
+            <label class="field field-grow">
+              <span>Title</span>
+              <input id="habitTitleInput" type="text" placeholder="e.g. Evening Journal (15m)" maxlength="80" required />
+            </label>
+            <label class="field">
+              <span>Attribute</span>
+              <select id="habitAttrSelect">
+                <option value="Focus">Focus</option>
+                <option value="Vitality">Vitality</option>
+                <option value="Craft">Craft</option>
+                <option value="Finance">Finance</option>
+                <option value="Social">Social</option>
+                <option value="Mind">Mind</option>
+              </select>
+            </label>
+            <label class="field field-num">
+              <span>Goal/Wk</span>
+              <input id="habitTargetInput" type="number" min="1" max="7" value="5" required />
+            </label>
+            <label class="field field-num">
+              <span>XP</span>
+              <input id="habitXpInput" type="number" min="5" max="500" step="5" value="25" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Add Habit</button>
+          </div>
+          <div id="habitFormFeedback" class="form-feedback" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel panel-wide panel-schedule" aria-label="7-Day Hourly Time-Block Calendar">
+        <div class="panel-head schedule-head">
+          <div>
+            <h2>Weekly Hourly Time-Block Calendar</h2>
+            <span id="scheduleStats" class="panel-sub">Loading schedule...</span>
+          </div>
+          <div class="schedule-controls">
+            <label class="inline-control">
+              <span>Rest Buffer</span>
+              <select id="restBufferSelect">
+                <option value="0">0 min</option>
+                <option value="15" selected>15 min</option>
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+              </select>
+            </label>
+            <div id="scheduleQualityBadge" class="quality-badge">Score: 0</div>
+          </div>
+        </div>
+
+        <div id="scheduleQualityBreakdown" class="quality-breakdown"></div>
+
+        <div class="calendar-legend">
+          <span class="legend-item"><i class="swatch fixed"></i> Fixed Commitment</span>
+          <span class="legend-item"><i class="swatch cat-Focus"></i> Focus</span>
+          <span class="legend-item"><i class="swatch cat-Craft"></i> Craft</span>
+          <span class="legend-item"><i class="swatch cat-Vitality"></i> Vitality</span>
+          <span class="legend-item"><i class="swatch cat-Finance"></i> Finance</span>
+          <span class="legend-item"><i class="swatch cat-Social"></i> Social</span>
+          <span class="legend-item"><i class="swatch cat-Mind"></i> Mind</span>
+          <span class="legend-item"><i class="swatch rest-buffer"></i> Focus Rest Buffer</span>
+        </div>
+
+        <div id="weekCalendarWrap" class="calendar-scroll"></div>
+        <div id="blockDetailBar" class="block-detail-bar muted">Click any time block on the grid to inspect energy alignment and timing details.</div>
+        <div id="unplacedBanner" class="unplaced-banner"></div>
+
+        <form id="quickAddTaskForm" class="quick-form" autocomplete="off">
+          <div class="quick-form-title">Quick-Add Flexible Task</div>
+          <div class="quick-form-row">
+            <label class="field field-grow">
+              <span>Task Title</span>
+              <input id="taskTitleInput" type="text" placeholder="e.g. Profile Memory Hotspots" maxlength="80" required />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="taskCategorySelect">
+                <option value="Focus">Focus</option>
+                <option value="Craft">Craft</option>
+                <option value="Vitality">Vitality</option>
+                <option value="Finance">Finance</option>
+                <option value="Social">Social</option>
+                <option value="Mind">Mind</option>
+              </select>
+            </label>
+            <label class="field field-num">
+              <span>Minutes</span>
+              <input id="taskDurationInput" type="number" min="15" max="480" step="15" value="60" required />
+            </label>
+            <label class="field">
+              <span>Priority</span>
+              <select id="taskPrioritySelect">
+                <option value="5">P5 (Critical)</option>
+                <option value="4" selected>P4 (High)</option>
+                <option value="3">P3 (Medium)</option>
+                <option value="2">P2 (Low)</option>
+                <option value="1">P1 (Optional)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Energy Window</span>
+              <select id="taskEnergySelect">
+                <option value="">Auto Profile</option>
+                <option value="morning">Morning (07-12)</option>
+                <option value="afternoon">Afternoon (12-17)</option>
+                <option value="evening">Evening (17-22)</option>
+              </select>
+            </label>
+          </div>
+          <div class="quick-form-row days-submit-row">
+            <div class="field">
+              <span>Allowed Days</span>
+              <div id="taskDaysPicker" class="days-picker"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Schedule Task</button>
+          </div>
+          <div id="taskFormFeedback" class="form-feedback" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel panel-wide panel-ledger" aria-label="Double-Entry Time and Budget Ledger">
+        <div class="panel-head">
+          <div>
+            <h2>Double-Entry Time &amp; Budget Ledger</h2>
+            <span class="panel-sub">Balanced multi-unit postings (USD_CENTS &amp; MINUTES)</span>
+          </div>
+          <span id="trialBalanceBadge" class="hud-chip">Checking...</span>
+        </div>
+
+        <div id="ledgerKpis" class="ledger-kpis"></div>
+
+        <form id="quickAddLedgerForm" class="quick-form" autocomplete="off">
+          <div class="quick-form-title">Quick-Add Balanced Ledger Entry</div>
+          <div class="quick-form-row">
+            <label class="field">
+              <span>Unit</span>
+              <select id="ledgerUnitSelect">
+                <option value="USD_CENTS">USD Budget ($)</option>
+                <option value="MINUTES">Time Allocation (min)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input id="ledgerDateInput" type="date" value="2026-12-10" required />
+            </label>
+            <label class="field field-grow">
+              <span>Memo</span>
+              <input id="ledgerMemoInput" type="text" placeholder="e.g. Hardware test kit" maxlength="100" required />
+            </label>
+            <label class="field">
+              <span>Debit (+) Account</span>
+              <input id="ledgerDebitInput" type="text" list="ledgerAccountHints" value="Expenses:Learning" required />
+            </label>
+            <label class="field">
+              <span>Credit (-) Account</span>
+              <input id="ledgerCreditInput" type="text" list="ledgerAccountHints" value="Assets:Checking" required />
+            </label>
+            <label class="field field-num">
+              <span id="ledgerAmountLabel">Amount ($)</span>
+              <input id="ledgerAmountInput" type="number" min="0.01" step="0.01" value="25.00" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Post Entry</button>
+          </div>
+          <datalist id="ledgerAccountHints">
+            <option value="Assets:Checking"></option>
+            <option value="Savings:Reserve"></option>
+            <option value="Income:Stipend"></option>
+            <option value="Expenses:Food"></option>
+            <option value="Expenses:Learning"></option>
+            <option value="Expenses:Tools"></option>
+            <option value="Time:Focus"></option>
+            <option value="Time:Craft"></option>
+            <option value="Time:Vitality"></option>
+            <option value="Time:Mind"></option>
+            <option value="Time:Social"></option>
+            <option value="Time:Unallocated"></option>
+          </datalist>
+          <div id="ledgerFormFeedback" class="form-feedback" aria-live="polite"></div>
+        </form>
+
+        <div class="ledger-layout">
+          <div>
+            <h3>Account Balances</h3>
+            <div id="accountBalances" class="table-scroll"></div>
+          </div>
+          <div>
+            <h3>Journal Entries</h3>
+            <div id="ledgerEntries" class="table-scroll"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <div id="view-analytics" class="view-pane" hidden>
+      <section class="analytics-grid" aria-label="Analytics and Weekly Review">
+        <article class="panel panel-wide" aria-label="Weekly Review">
+          <div class="panel-head">
+            <div>
+              <h2>Weekly Review</h2>
+              <span class="panel-sub">XP gained, quests completed, top/bottom habits, and budget alerts</span>
+            </div>
+            <span id="reviewXpBadge" class="hud-chip accent">0 XP This Week</span>
+          </div>
+          <div id="weeklyReviewCard" class="review-grid"></div>
+        </article>
+
+        <article class="panel" aria-label="Planned vs Logged Hours per Category">
+          <div class="panel-head">
+            <div>
+              <h2>Planned vs Logged Hours</h2>
+              <span id="hoursTotalsSub" class="panel-sub">Schedule vs time ledger</span>
+            </div>
+            <span id="hoursDeltaBadge" class="hud-chip">0.00h</span>
+          </div>
+          <div id="categoryHoursWrap" class="category-hours-wrap"></div>
+        </article>
+
+        <article class="panel" aria-label="Savings Ratio and Budget Summary">
+          <div class="panel-head">
+            <div>
+              <h2>Savings Ratio &amp; Cashflow</h2>
+              <span class="panel-sub">Net savings relative to weekly income</span>
+            </div>
+            <span id="savingsRatioBadge" class="hud-chip accent">0%</span>
+          </div>
+          <div id="savingsRatioCard" class="savings-card"></div>
+        </article>
+
+        <article class="panel panel-wide" aria-label="12-Week Habit Streak Heatmap">
+          <div class="panel-head">
+            <div>
+              <h2>12-Week Habit Streak Heatmap</h2>
+              <span id="heatmapMetaSub" class="panel-sub">84-day habit consistency matrix</span>
+            </div>
+            <div class="heatmap-legend" aria-label="Heatmap Intensity Legend">
+              <span>Less</span>
+              <i class="hm-swatch level-0"></i>
+              <i class="hm-swatch level-1"></i>
+              <i class="hm-swatch level-2"></i>
+              <i class="hm-swatch level-3"></i>
+              <i class="hm-swatch level-4"></i>
+              <span>More</span>
+            </div>
+          </div>
+          <div id="habitHeatmapWrap" class="heatmap-wrap"></div>
+        </article>
+
+        <article class="panel panel-wide" aria-label="Unscheduled Backlog">
+          <div class="panel-head">
+            <div>
+              <h2>Unscheduled Backlog</h2>
+              <span class="panel-sub">Flexible tasks awaiting open schedule capacity</span>
+            </div>
+            <span id="backlogCountBadge" class="hud-chip">0 Unscheduled</span>
+          </div>
+          <div id="unscheduledBacklogWrap" class="backlog-wrap"></div>
+        </article>
+      </section>
+    </div>
+  </div>
 
   <script type="module" src="/js/app.js"></script>
 </body>
