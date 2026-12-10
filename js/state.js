@@ -1,0 +1,62 @@
+/**
+ * Core Life Sheet data model and JSON persistence helpers.
+ * All data is synthetic and self-contained.
+ */
+
+export const DAYS = Object.freeze(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+
+export const ATTRIBUTES = Object.freeze(['Focus', 'Craft', 'Vitality', 'Stewardship']);
+
+export function createLifeSheet(input = {}) {
+  const attributes = {};
+  for (const attr of ATTRIBUTES) {
+    attributes[attr] = Number(input.attributes?.[attr] ?? 0);
+  }
+
+  return {
+    version: 1,
+    weekId: input.weekId ?? '2026-W50',
+    profile: {
+      name: input.profile?.name ?? 'Alex Mercer',
+      title: input.profile?.title ?? 'Systems Architect',
+    },
+    attributes,
+    habits: Array.isArray(input.habits) ? structuredClone(input.habits) : [],
+    quests: Array.isArray(input.quests) ? structuredClone(input.quests) : [],
+    commitments: Array.isArray(input.commitments) ? structuredClone(input.commitments) : [],
+    tasks: Array.isArray(input.tasks) ? structuredClone(input.tasks) : [],
+    ledger: Array.isArray(input.ledger) ? structuredClone(input.ledger) : [],
+  };
+}
+
+export function validateLifeSheet(sheet) {
+  if (!sheet || typeof sheet !== 'object') {
+    throw new Error('Life sheet payload must be an object');
+  }
+  if (!sheet.profile || typeof sheet.profile.name !== 'string') {
+    throw new Error('Life sheet missing profile.name');
+  }
+  for (const attr of ATTRIBUTES) {
+    if (typeof sheet.attributes?.[attr] !== 'number' || Number.isNaN(sheet.attributes[attr])) {
+      throw new Error(`Invalid attribute XP for ${attr}`);
+    }
+  }
+  for (const listKey of ['habits', 'quests', 'commitments', 'tasks', 'ledger']) {
+    if (!Array.isArray(sheet[listKey])) {
+      throw new Error(`Life sheet field "${listKey}" must be an array`);
+    }
+  }
+  return true;
+}
+
+export function serializeLifeSheet(sheet) {
+  validateLifeSheet(sheet);
+  return JSON.stringify(sheet, null, 2);
+}
+
+export function parseLifeSheet(jsonText) {
+  const raw = JSON.parse(jsonText);
+  const sheet = createLifeSheet(raw);
+  validateLifeSheet(sheet);
+  return sheet;
+}

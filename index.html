@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Sheet — Modular Character Sheet, Schedule &amp; Ledger</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Life Sheet</h1>
+      <span id="profileSubtitle" class="subtitle">Loading...</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="overallLevelBadge" class="badge">Level 1</span>
+      <button id="resetBtn" class="secondary">Reset Synthetic Week</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="card">
+      <h2>Attributes &amp; Life Balance</h2>
+      <div id="attributesGrid" class="attr-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Habits &amp; Quests</h2>
+      <div id="habitsTableWrap"></div>
+      <h3>Quests</h3>
+      <div id="questsList" class="quest-list"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head">
+        <h2>Weekly Block Schedule (Greedy First-Fit v0)</h2>
+        <span id="scheduleStats" class="muted"></span>
+      </div>
+      <div id="weekGrid" class="week-grid"></div>
+      <div id="unplacedBanner" class="muted"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head">
+        <h2>Double-Entry Time &amp; Budget Ledger</h2>
+        <span id="trialBalanceBadge" class="badge">Checking...</span>
+      </div>
+      <div class="ledger-layout">
+        <div>
+          <h3>Account Balances</h3>
+          <div id="accountBalances"></div>
+        </div>
+        <div>
+          <h3>Transactions</h3>
+          <div id="ledgerEntries"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

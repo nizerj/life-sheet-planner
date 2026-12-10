@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "weekId": "2026-W50",
+  "profile": {
+    "name": "Alex Mercer",
+    "title": "Systems Builder"
+  },
+  "attributes": {
+    "Focus": 180,
+    "Craft": 240,
+    "Vitality": 140,
+    "Stewardship": 110
+  },
+  "habits": [
+    {
+      "id": "hab-deep-work",
+      "title": "90m Deep Engineering Block",
+      "attribute": "Focus",
+      "targetPerWeek": 5,
+      "xpPerCheck": 30,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": false,
+        "Fri": true,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-mobility",
+      "title": "Morning Walk & Mobility (30m)",
+      "attribute": "Vitality",
+      "targetPerWeek": 6,
+      "xpPerCheck": 20,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": true,
+        "Thu": true,
+        "Fri": true,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-reading",
+      "title": "Technical Reading (45m)",
+      "attribute": "Craft",
+      "targetPerWeek": 4,
+      "xpPerCheck": 25,
+      "completions": {
+        "Mon": true,
+        "Tue": false,
+        "Wed": true,
+        "Thu": true,
+        "Fri": false,
+        "Sat": false,
+        "Sun": false
+      }
+    },
+    {
+      "id": "hab-ledger",
+      "title": "Evening Ledger & Desk Reset",
+      "attribute": "Stewardship",
+      "targetPerWeek": 5,
+      "xpPerCheck": 20,
+      "completions": {
+        "Mon": true,
+        "Tue": true,
+        "Wed": false,
+        "Thu": true,
+        "Fri": true,
+        "Sat": false,
+        "Sun": false
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "q-compiler-bench",
+      "title": "Finish Parser Benchmark Harness",
+      "attribute": "Craft",
+      "xpReward": 120,
+      "completed": true
+    },
+    {
+      "id": "q-budget-close",
+      "title": "Reconcile Monthly Synthetic Budget",
+      "attribute": "Stewardship",
+      "xpReward": 90,
+      "completed": false
+    },
+    {
+      "id": "q-5k-run",
+      "title": "Complete Saturday 5 km Park Run",
+      "attribute": "Vitality",
+      "xpReward": 100,
+      "completed": false
+    }
+  ],
+  "commitments": [
+    { "id": "c-mon-sync", "title": "Architecture Review", "category": "Craft", "day": "Mon", "startMin": 540, "endMin": 630 },
+    { "id": "c-tue-lab", "title": "Systems Lab Session", "category": "Focus", "day": "Tue", "startMin": 600, "endMin": 720 },
+    { "id": "c-wed-sync", "title": "Design Critique", "category": "Craft", "day": "Wed", "startMin": 540, "endMin": 600 },
+    { "id": "c-thu-stand", "title": "Midweek Planning", "category": "Stewardship", "day": "Thu", "startMin": 570, "endMin": 630 },
+    { "id": "c-fri-demo", "title": "Weekly Milestone Demo", "category": "Craft", "day": "Fri", "startMin": 840, "endMin": 930 },
+    { "id": "c-sat-run", "title": "Park 5K Run", "category": "Vitality", "day": "Sat", "startMin": 510, "endMin": 600 }
+  ],
+  "tasks": [
+    { "id": "t-solver", "title": "Draft Solver Spec", "category": "Focus", "durationMin": 90, "priority": 5, "allowedDays": ["Mon", "Tue", "Wed"] },
+    { "id": "t-tests", "title": "Write Unit Test Suite", "category": "Craft", "durationMin": 120, "priority": 4, "allowedDays": ["Tue", "Wed", "Thu"] },
+    { "id": "t-groceries", "title": "Weekly Grocery Prep", "category": "Stewardship", "durationMin": 60, "priority": 3, "allowedDays": ["Thu", "Fri", "Sat"] },
+    { "id": "t-strength", "title": "Strength Training", "category": "Vitality", "durationMin": 60, "priority": 4, "allowedDays": ["Mon", "Wed", "Fri"] },
+    { "id": "t-review", "title": "Weekly Retrospective", "category": "Stewardship", "durationMin": 60, "priority": 2, "allowedDays": ["Sun"] }
+  ],
+  "ledger": [
+    {
+      "id": "tx-001",
+      "date": "2026-12-07",
+      "memo": "Synthetic weekly stipend",
+      "postings": [
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": 125000 },
+        { "account": "Income:Stipend", "unit": "USD_CENTS", "amount": -125000 }
+      ]
+    },
+    {
+      "id": "tx-002",
+      "date": "2026-12-08",
+      "memo": "Synthetic grocery basket",
+      "postings": [
+        { "account": "Expenses:Food", "unit": "USD_CENTS", "amount": 8450 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -8450 }
+      ]
+    },
+    {
+      "id": "tx-003",
+      "date": "2026-12-08",
+      "memo": "Technical book purchase",
+      "postings": [
+        { "account": "Expenses:Learning", "unit": "USD_CENTS", "amount": 4200 },
+        { "account": "Assets:Checking", "unit": "USD_CENTS", "amount": -4200 }
+      ]
+    },
+    {
+      "id": "tx-004",
+      "date": "2026-12-07",
+      "memo": "Allocate weekly focus budget",
+      "postings": [
+        { "account": "Time:Focus", "unit": "MINUTES", "amount": 900 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -900 }
+      ]
+    },
+    {
+      "id": "tx-005",
+      "date": "2026-12-08",
+      "memo": "Allocate vitality & training time",
+      "postings": [
+        { "account": "Time:Vitality", "unit": "MINUTES", "amount": 360 },
+        { "account": "Time:Unallocated", "unit": "MINUTES", "amount": -360 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "life-sheet",
+  "version": "0.1.0",
+  "description": "Modular life-sheet, weekly block scheduler, XP/habit rollup, and double-entry time/budget ledger.",
+  "type": "module",
+  "main": "js/state.js",
+  "scripts": {
+    "start": "node js/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
