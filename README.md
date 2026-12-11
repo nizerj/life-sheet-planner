@@ -26,13 +26,3 @@ Run the unit test suite:
 ```bash
 npm test
 ```
-
-## Remaining 8+ Hour Roadmap (Hard Problem / C2)
-
-1. **Constraint-Satisfaction & Preference-Scoring Weekly Scheduler**: Replace greedy first-fit with a branch-and-bound / CP-style solver supporting recurring-rule expansion, hard deadlines, rest buffers, energy windows, and context-switch penalties.
-2. **Double-Entry Rollup Query Engine**: Implement a SQL-like grouping/filtering/rollup engine over time and currency accounts that reconciles large synthetic ledgers to exact integer zero.
-
-### Done When
-
-- Weekly scheduler achieves total preference/objective score within **2%** of an OR-Tools reference across **500** conflicted synthetic weeks in **< 1 second**.
-- Double-entry time/budget rollup engine reconciles **100,000** synthetic entries to exact zero (`USD_CENTS` and `MINUTES` net trial balance `== 0`) with verified multi-dimensional group-by queries.
